@@ -207,10 +207,8 @@ Dùng tài khoản dạng `QL-DNxx-01` (xx từ 01 đến 08), riêng DN05 còn 
 Sau khi đưa kho lên GitHub và bật GitHub Pages (xem hướng dẫn kèm theo), trang demo chạy tại:
 
 ```
-https://thanh2929bili.github.io/TEN-KHO/app/
+https://thanh2929bili.github.io/ung-luong-linh-hoat/app/
 ```
-
-Thay `TEN-TAI-KHOAN` và `TEN-KHO` bằng tên tài khoản GitHub và tên kho của bạn.
 
 ## Giấy phép
 
