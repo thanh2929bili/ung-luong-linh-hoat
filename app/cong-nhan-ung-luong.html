@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ứng lương · Ứng lương linh hoạt</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#dfe8e7;--sc:#eaf3f1;--card:#fff;--ink:#0f1a2a;--tx2:#657384;--bd:#dde5e7;--chip:#e3eceb;--ac:#00845a;--acd:#006e4a;--acs:#e3f4ee;--err:#c9302c;--sh:0 6px 18px -8px rgba(15,60,50,.22)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1616;--sc:#122020;--card:#182828;--ink:#eaf2f1;--tx2:#9db0b0;--bd:#2a3d3d;--chip:#223636;--ac:#2fb98f;--acd:#25a37d;--acs:#1b3330;--sh:0 6px 18px -8px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:400 15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);display:flex;justify-content:center}
+.phone{width:100%;max-width:480px;min-height:100vh;background:var(--sc);padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(112px + env(safe-area-inset-bottom,0px))}
+@media (min-width:600px){.phone{box-shadow:0 0 60px -20px rgba(15,60,50,.35)}}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mut{color:var(--tx2);font-size:14px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.back{border:0;background:none;color:var(--ink);padding:8px;margin-left:-6px;border-radius:50%;display:grid;place-items:center}
+.top h1{margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.limit{background:var(--chip);border-radius:14px;text-align:center;padding:14px;font-size:16px;margin-bottom:14px}
+.panel{background:var(--card);border-radius:22px;padding:22px 18px;box-shadow:var(--sh);margin-bottom:14px;position:relative;overflow:hidden}
+.amount{text-align:center;color:var(--ac);font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:4px 0 20px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0 0 14px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(to right,var(--ac) var(--p,0%),var(--chip) var(--p,0%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:var(--chip)}
+input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--ac)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#fff;border:4px solid var(--ac);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ac)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chipb{border:0;background:var(--chip);color:var(--ink);border-radius:14px;height:48px;font-weight:500;font-size:15px;transition:background .15s,color .15s}
+.chipb:hover:not(:disabled){background:var(--acs)}
+.chipb.on{background:var(--ac);color:#fff}
+.chipb:disabled{opacity:.4;cursor:not-allowed}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:16px}
+.kv span:first-child{color:var(--ink)}.kv b{font-weight:600;text-align:right}
+.sep{position:relative;border-top:2px dashed var(--bd);margin:12px -18px 14px}
+.sep::before,.sep::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--sc)}
+.sep::before{left:-11px}.sep::after{right:-11px}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.total span{font-size:20px;font-weight:700}.total b{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.btn{width:100%;height:56px;margin-top:6px;border:0;border-radius:14px;background:var(--ac);color:#fff;font-weight:600;font-size:18px;box-shadow:0 10px 20px -10px rgba(0,132,90,.7);transition:background .15s,transform .1s}
+.btn:hover:not(:disabled){background:var(--acd)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn.alt{background:var(--card);color:var(--ac);box-shadow:none;border:1px solid var(--bd);margin-top:10px}
+.err{color:var(--err);font-size:14px;text-align:center;margin:0 0 10px}.err:empty{display:none}
+.steps{display:flex;gap:6px;margin:-6px 0 16px}
+.steps i{flex:1;height:4px;border-radius:9px;background:var(--chip)}.steps i.on{background:var(--ac)}
+.ok{width:84px;height:84px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;margin:8px auto 14px}
+.ok .ico{width:44px;height:44px;stroke-width:2.4}
+.center{text-align:center}.center h2{margin:0 0 4px;font-size:22px}
+.note{background:var(--acs);color:var(--acd);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 14px}
+@media (prefers-color-scheme:dark){.note{color:var(--ac)}}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;z-index:5}
+nav>div{pointer-events:auto;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);padding:10px 6px calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;border-top:1px solid var(--bd);box-shadow:0 -8px 24px -12px rgba(15,60,50,.25)}
+nav a{color:var(--tx2);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;padding:6px 2px;border-radius:12px}
+nav a.on{color:var(--ac);font-weight:600}nav a.on .ico{fill:currentColor;fill-opacity:.2}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#0f1a2a;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:10;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:380px){.amount{font-size:36px}.chipb{font-size:14px}.top h1{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone"><div id="app"></div></div>
+<nav aria-label="Điều hướng"><div id="navin"></div></nav>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+/* Dữ liệu demo dự phòng, dùng chung khoá lưu trữ với trang Tổng quan mới (ul-sdt, ul-ung-<mã NV>). */
+const EMP = (window.UL_GET_WORKERS && window.UL_GET_WORKERS()) || {
+  '0900000003':{ma:'CN0003',ten:'Nguyễn Văn A',ok:true,da_ung:800000,con_lai:3200000,bank:'Vietcombank •••• 4829',
+    ls:[{loai:'ung',mo_ta:'Đã ứng lương thành công',so_tien:800000,ngay:'05/12/2026'}]},
+  '0900000144':{ma:'CN0144',ten:'Trần Thị B',ok:false,da_ung:0,con_lai:0,bank:'Vietcombank •••• 1207',ls:[]}
+};
+const FEE = 3000, MIN = 100000, STEP = 100000;
+let sdt = '0900000003';
+try { sdt = localStorage.getItem('ul-sdt') || sdt; } catch(e){}
+const E = EMP[sdt] || EMP['0900000003'];
+if (E && E.stk && !String(E.bank).includes('•')) E.bank = E.bank + ' •••• ' + E.stk.slice(-4);
+const KEY = 'ul-ung-' + E.ma;
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) Object.assign(E, s); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({da_ung:E.da_ung,con_lai:E.con_lai,ls:E.ls})); } catch(e){} };
+
+const $ = id => document.getElementById(id);
+const vnd = n => n.toLocaleString('vi-VN') + ' đ';
+const vnd2 = n => n.toLocaleString('vi-VN') + 'đ';
+const P = {
+  back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+  doc:'<path d="M7 3h10v18l-2-1.5-3 1.5-3-1.5L7 21z"/><path d="M10 8h4M10 12h4"/>',
+  hist:'<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/><path d="M12 8v4l3 2"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const ic = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+$('navin').innerHTML = [['cong-nhan-tong-quan-moi.html#tong-quan','Trang chủ','home',0],['#chon-tien','Ứng lương','doc',1],['cong-nhan-lich-su-moi.html#lich-su','Lịch sử','hist',0],['cong-nhan-ca-nhan-moi.html#ca-nhan','Cá nhân','user',0]]
+  .map(n=>`<a href="${n[0]}" class="${n[3]?'on':''}">${ic(n[2])}<span>${n[1]}</span></a>`).join('');
+
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+const go = h => { location.hash = '#' + h; };
+
+/* Trạng thái luồng */
+let amount = 0;
+const maxA = () => Math.floor(E.con_lai / STEP) * STEP;
+try { amount = parseInt(sessionStorage.getItem('ul-amt') || '0', 10) || 0; } catch(e){}
+let lastTx = null;
+try { lastTx = JSON.parse(sessionStorage.getItem('ul-tx') || 'null'); } catch(e){}
+const setAmt = v => { amount = v; try { sessionStorage.setItem('ul-amt', String(v)); } catch(e){} };
+
+const head = (title, sub, backTo, step) => `
+  <div class="top"><div><h1>${title}</h1><div class="mut">${sub}</div></div></div>
+  <div class="steps" aria-label="Bước ${step}/3"><i class="on"></i><i class="${step>1?'on':''}"></i><i class="${step>2?'on':''}"></i></div>`;
+
+const summary = a => `
+  <div class="kv"><span>Số tiền ứng</span><b>${vnd(a)}</b></div>
+  <div class="kv"><span>Phí chuyển tiền cố định</span><b>${vnd(FEE)}</b></div>
+  <div class="kv"><span>Tài khoản nhận</span><b>${E.bank}</b></div>
+  <div class="sep"></div>
+  <div class="total"><span>Thực nhận</span><b>${vnd(a-FEE)}</b></div>`;
+
+/* Bước 1: chọn số tiền */
+function viewPick(){
+  const mx = maxA(), blocked = !E.ok || mx < MIN;
+  if (!amount || amount > mx) setAmt(Math.min(1500000, mx) || 0);
+  const chips = [500000,1000000,1500000,2000000,3000000];
+  return head('Yêu cầu ứng lương','Ứng lương linh hoạt',"location.href='cong-nhan-tong-quan-moi.html#tong-quan'",1) + `
+  <div class="limit">Hạn mức tối đa: <span id="lim">${vnd(E.con_lai)}</span></div>
+  ${blocked ? `<div class="panel"><div class="center mut" style="padding:18px 0">${E.ok?'Hạn mức khả dụng hiện không đủ để ứng thêm.':'Bạn chưa đủ thâm niên để ứng lương.'}</div></div>` : `
+  <div class="panel">
+    <div class="amount" id="big" aria-live="polite"></div>
+    <input type="range" id="rg" min="${MIN}" max="${mx}" step="${STEP}" aria-label="Số tiền ứng">
+    <div class="chips">${chips.map(v=>`<button class="chipb" data-v="${v}" ${v>mx?'disabled':''}>${vnd2(v)}</button>`).join('')}<button class="chipb" data-v="${mx}">Tối đa</button></div>
+  </div>
+  <div class="panel" id="sum"></div>
+  <div class="err" id="err"></div>
+  <button class="btn" id="next">Xác nhận ứng lương</button>`}`;
+}
+function bindPick(){
+  const rg = $('rg'); if (!rg) return;
+  const upd = () => {
+    const mx = maxA();
+    $('big').textContent = vnd(amount);
+    rg.value = amount; rg.style.setProperty('--p', ((amount-MIN)/Math.max(mx-MIN,1)*100)+'%');
+    $('sum').innerHTML = summary(amount);
+    document.querySelectorAll('.chipb').forEach(b=>b.classList.toggle('on', +b.dataset.v===amount));
+  };
+  rg.oninput = () => { setAmt(+rg.value); upd(); };
+  document.querySelectorAll('.chipb').forEach(b=>b.onclick=()=>{setAmt(+b.dataset.v);upd()});
+  $('next').onclick = () => {
+    if (amount < MIN) { $('err').textContent = 'Số tiền ứng tối thiểu là ' + vnd(MIN) + '.'; return; }
+    if (amount > E.con_lai) { $('err').textContent = 'Vượt hạn mức khả dụng.'; return; }
+    go('xac-nhan');
+  };
+  upd();
+}
+
+/* Bước 2: xác nhận */
+function viewConfirm(){
+  return head('Xác nhận ứng lương','Kiểm tra thông tin trước khi gửi',"go('chon-tien')",2) + `
+  <div class="panel">${summary(amount)}</div>
+  <p class="note">Số tiền ứng sẽ được trừ vào kỳ lương tới. Sau khi xác nhận, yêu cầu không thể hủy.</p>
+  <button class="btn" id="ok">Đồng ý và gửi yêu cầu</button>
+  <button class="btn alt" onclick="go('chon-tien')">Chỉnh sửa số tiền</button>`;
+}
+function bindConfirm(){
+  $('ok').onclick = () => {
+    if (amount < MIN || amount > E.con_lai) { go('chon-tien'); return; }
+    const d = new Date(), p = n => String(n).padStart(2,'0');
+    const ngay = `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`;
+    E.da_ung += amount; E.con_lai -= amount;
+    E.ls.unshift({loai:'ung',mo_ta:'Ứng lương nhanh',so_tien:amount,ngay,gio:`${p(d.getHours())}:${p(d.getMinutes())}`,tt:'ok'});
+    save();
+    lastTx = {amount, ngay, gio:`${p(d.getHours())}:${p(d.getMinutes())}`, ma:'UL'+Date.now().toString().slice(-8)};
+    try { sessionStorage.setItem('ul-tx', JSON.stringify(lastTx)); sessionStorage.removeItem('ul-amt'); } catch(e){}
+    amount = 0;
+    go('hoan-tat');
+  };
+}
+
+/* Bước 3: hoàn tất */
+function viewDone(){
+  const t = lastTx;
+  return head('Hoàn tất ứng lương','Yêu cầu đã được gửi',"location.href='cong-nhan-tong-quan-moi.html#tong-quan'",3) + `
+  <div class="panel center"><div class="ok">${ic('check')}</div><h2>Ứng lương thành công</h2><div class="mut">${t.gio} · ${t.ngay} · Mã GD ${t.ma}</div>
+    <div class="amount" style="margin:16px 0 4px">${vnd(t.amount-FEE)}</div><div class="mut">Thực nhận về ${E.bank}</div></div>
+  <div class="panel">${summary(t.amount)}</div>
+  <button class="btn" onclick="location.href='cong-nhan-tong-quan-moi.html#tong-quan'">Về trang chủ</button>
+  <button class="btn alt" onclick="location.href='cong-nhan-lich-su-moi.html#lich-su'">Xem lịch sử</button>`;
+}
+
+function route(){
+  let h = (location.hash || '#chon-tien').slice(1);
+  if (!['chon-tien','xac-nhan','hoan-tat'].includes(h)) h = 'chon-tien';
+  if (h === 'xac-nhan' && (!E.ok || amount < MIN || amount > E.con_lai)) { go('chon-tien'); return; }
+  if (h === 'hoan-tat' && !lastTx) { go('chon-tien'); return; }
+  $('app').innerHTML = h==='chon-tien' ? viewPick() : h==='xac-nhan' ? viewConfirm() : viewDone();
+  if (h==='chon-tien') bindPick(); if (h==='xac-nhan') bindConfirm();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+if (!location.hash) location.hash = '#chon-tien'; else route();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chính sách · Ứng lương linh hoạt</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eaf3f1;--card:#fff;--ink:#12221e;--mut:#5b6f6a;--line:#dbe6e3;--pri:#0b6b57;--pri2:#00845a;--onpri:#fff;--soft:#e3f2ed;--ok:#067647;--okbg:#dff5e8;--warn:#9a5b00;--warnbg:#fdf0dc;--bad:#b42318;--badbg:#fde8e6;--sh:0 1px 2px rgba(10,40,35,.06),0 8px 24px rgba(10,40,35,.06);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1715;--card:#15221f;--ink:#e6f1ee;--mut:#9ab0aa;--line:#273a36;--pri:#3fcf9f;--pri2:#2fbf8f;--onpri:#04221a;--soft:#1c3a33;--ok:#6ee7b0;--okbg:#14382b;--warn:#f3c26b;--warnbg:#3a2c10;--bad:#ff9d93;--badbg:#44201c;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:20px 14px;display:flex;flex-direction:column;gap:18px;background:var(--card);border-right:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:600;line-height:1.2}
+.brand i{width:36px;height:36px;border-radius:11px;background:var(--pri);display:grid;place-items:center;flex:none;color:var(--onpri)}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+#nav{display:flex;flex-direction:column;gap:2px}
+#nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--mut);text-decoration:none;font-weight:500}
+#nav a:hover{color:var(--ink)}#nav a[aria-current]{background:var(--soft);color:var(--pri)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.who{margin-top:auto;font-size:13px;color:var(--mut)}.who b{display:block;color:var(--ink)}
+main{padding:28px clamp(16px,3vw,40px) 48px;max-width:1280px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+h1{margin:0;font-size:26px;letter-spacing:-.02em;font-weight:600}.top p{margin:2px 0 0;color:var(--mut)}#act{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--sh);margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:16px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--sh)}.stat span{color:var(--mut);font-size:13px}.stat b{display:block;font-size:24px;letter-spacing:-.02em}.stat em{font-style:normal;font-size:13px;color:var(--mut)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border:0}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.mut{background:var(--line);color:var(--mut)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:10px 16px;background:var(--pri);color:var(--onpri);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn.g{background:var(--soft);color:var(--pri)}.btn.d{background:var(--badbg);color:var(--bad)}.btn.s{padding:6px 12px;font-size:13px}.btn[aria-pressed=true]{background:var(--pri);color:var(--onpri)}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-width:0}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 45%,transparent);outline-offset:2px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--pri2)}
+.tool{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.tool input{flex:1 1 220px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.cols .card{margin:0}
+.hero{background:linear-gradient(135deg,#0b6b57,#00845a);color:#fff;border-radius:24px;padding:22px 24px;margin-bottom:16px}
+.hero .big{font-size:48px;font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.flow div{border-top:3px solid rgba(255,255,255,.3);padding-top:8px;font-size:13px;opacity:.7}.flow .on{border-color:#fff;opacity:1}.flow b{display:block}
+.dl{display:grid;grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) 2fr;gap:6px 16px;font-size:14px}.dl>*{padding:10px 0;border-bottom:1px solid var(--line)}.dl .k{color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.steps>div{flex:1 1 200px;border-radius:16px;padding:12px 14px;background:var(--card);box-shadow:var(--sh);border-left:4px solid var(--line)}.steps .on{border-color:var(--pri2)}.steps small{color:var(--mut)}
+@media(max-width:900px){.shell{display:block}.side{position:sticky;z-index:5;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.who,.brand small{display:none}#nav{flex-direction:row;overflow-x:auto}#nav a{white-space:nowrap;padding:8px 12px}}
+@media(max-width:700px){.flow{grid-template-columns:1fr 1fr}.brand span{display:none}.dl{grid-template-columns:1fr}.hero .big{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side"><div class="brand"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3"/></svg></i><span>Ứng lương linh hoạt<small>Cổng quản lý công ty</small></span></div><nav id="nav" aria-label="Điều hướng"></nav><div class="who" id="who"></div></aside>
+<main><header class="top"><div><h1 id="h1"></h1><p id="sub"></p></div><div id="act"></div></header><div id="v"></div></main>
+</div>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script>
+if(!location.hash)location.hash='#ql-chinh-sach';
+const PAGE={"h": "ql-chinh-sach", "t": "Chính sách", "s": "Quy tắc ứng lương đang áp dụng cho công ty và quyền của từng vai trò"};
+
+const REF='06/12/2026',FEE=3000;
+const NAV=[["quan-ly-tong-quan-moi.html", "ql-tong-quan", "Tổng quan kỳ lương", "grid"], ["quan-ly-nhan-vien-moi.html", "ql-nhan-vien", "Nhân viên", "users"], ["quan-ly-cham-cong-moi.html", "ql-cham-cong", "Chấm công và lương", "cal"], ["quan-ly-khoan-ung-moi.html", "ql-khoan-ung", "Khoản ứng", "wal"], ["quan-ly-doi-soat-moi.html", "ql-doi-soat", "Đối soát kỳ lương", "led"], ["quan-ly-chinh-sach-moi.html", "ql-chinh-sach", "Chính sách", "sh"], ["quan-ly-cai-dat-moi.html", "ql-cai-dat", "Cài đặt", "gear"]],IC={"grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "users": "M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 20v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8", "cal": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4", "wal": "M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-3v3M16 14h2", "led": "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6", "sh": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "gear": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const vnd=n=>n.toLocaleString('vi-VN')+' đ',sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+function xl(name,aoa){if(typeof XLSX!='undefined'){const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Sheet1');XLSX.writeFile(wb,name+'.xlsx')}else{const b=new Blob(['\ufeff'+aoa.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.csv';a.click()}toast('Đã xuất file '+name)}
+const ico=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
+/* dữ liệu mẫu: [mã, tên, bộ phận, ngày vào, ngày công, lương tích lũy, hạn mức] */
+const BASE=[['CN0003','Nguyễn Văn A','Xưởng May 1','06/10/2025',18,5400000,4000000],['CN0144','Trần Thị B','Xưởng May 2','06/10/2026',6,1800000,0],['CN0021','Lê Thị Hạnh','Xưởng May 1','12/03/2024',18,5600000,3900000],['CN0035','Phạm Quốc Bảo','Tổ Cắt','20/07/2025',17,5100000,3500000],['CN0048','Võ Minh Tuấn','Tổ Cắt','02/02/2023',18,5700000,3900000],['CN0057','Đỗ Thị Lan','Xưởng May 2','15/09/2024',18,5500000,3800000],['CN0062','Hoàng Văn Nam','Tổ Đóng gói','08/01/2025',16,4800000,3300000],['CN0079','Bùi Thị Mai','Tổ Đóng gói','30/05/2025',18,5200000,3600000],['CN0090','Ngô Văn Sơn','Xưởng May 2','11/11/2024',15,4600000,3200000],['CN0102','Đinh Thị Thu','Xưởng May 1','03/06/2024',18,5400000,3700000],['CN0118','Lý Văn Kiên','Tổ Cắt','18/08/2023',18,5900000,4100000],['CN0131','Phan Thị Yến','Tổ Đóng gói','10/10/2026',4,1500000,0]];
+const EMP=BASE.map(b=>({id:b[0],ten:b[1],xuong:b[2],vao:b[3],cong:b[4],luong:b[5],hm:b[6],ung:0}));
+ls.get('ul-ql-nhap',[]).forEach(n=>EMP.push({id:n.id,ten:n.ten,xuong:n.xuong,vao:'',cong:0,luong:0,hm:0,ung:0,cho:true}));
+let TX=[['GD-1201','CN0021',1000000,'03/12/2026','09:12','ok'],['GD-1202','CN0021',500000,'05/12/2026','16:40','ok'],['GD-1203','CN0035',2000000,'02/12/2026','08:05','ok'],['GD-1204','CN0057',1000000,'04/12/2026','11:20','ok'],['GD-1205','CN0062',1300000,'01/12/2026','10:05','ok'],['GD-1206','CN0062',2000000,'06/12/2026','00:47','wait'],['GD-1207','CN0079',500000,'04/12/2026','13:15','ok'],['GD-1208','CN0102',1200000,'05/12/2026','10:30','ok'],['GD-1209','CN0118',800000,'03/12/2026','15:45','ok'],['GD-1210','CN0003',800000,'05/12/2026','14:30','ok']].map(t=>({ma:t[0],id:t[1],so:t[2],ngay:t[3],gio:t[4],tt:t[5]}));
+(function(){if(window.DB&&Array.isArray(DB.khoan_ung)){TX=DB.khoan_ung.filter(k=>k.ma_dn==='DN05'&&k.ky_luong==='2026-12').map(k=>({ma:k.ma_yeu_cau,id:k.ma_nv,so:k.so_tien_yeu_cau,ngay:k.thoi_diem_yeu_cau.slice(8,10)+'/'+k.thoi_diem_yeu_cau.slice(5,7)+'/'+k.thoi_diem_yeu_cau.slice(0,4),gio:k.thoi_diem_yeu_cau.slice(11,16)||'00:00',tt:k.trang_thai_xet_duyet==='da_duyet'?'ok':(k.trang_thai_xet_duyet==='tu_choi'?'no':'wait')}));return}const s=ls.get('ul-ung-CN0003',null);if(!s)return;const e=EMP[0];e.hm=s.da_ung+s.con_lai;TX=TX.filter(t=>t.id!='CN0003').concat((s.ls||[]).filter(x=>x.loai=='ung').map((x,i)=>({ma:'GD-W'+(i+1),id:'CN0003',so:x.so_tien,ngay:x.ngay,gio:x.gio||'00:00',tt:x.tt})))})();
+TX.sort((a,b)=>{const k=t=>t.ngay.split('/').reverse().join('')+t.gio;return k(b)<k(a)?-1:1});
+const BY=Object.fromEntries(EMP.map(e=>[e.id,e]));
+EMP.forEach(e=>{e.ung=sum(TX.filter(t=>t.id==e.id&&t.tt!='no'),t=>t.so)});
+let FZ=ls.get('ul-ql-khoa',{CN0090:true});
+const st=e=>e.cho?'cho':FZ[e.id]?'khoa':e.hm?'ok':'thu';
+const ST={ok:['Đủ điều kiện','ok'],thu:['Chưa đủ thâm niên','warn'],khoa:['Đã khóa','bad'],cho:['Chờ kích hoạt','mut']},TT={ok:['Đã giải ngân','ok'],wait:['Chờ xác minh','warn'],no:['Từ chối','bad']};
+const pill=(m,k)=>`<span class="pill ${m[k][1]}">${m[k][0]}</span>`;
+const mon=v=>{if(!v)return '—';const[d,m,y]=v.split('/').map(Number);return (2026-y)*12+(12-m)-(d>6?1:0)+' tháng'};
+const XS=[...new Set(EMP.map(e=>e.xuong))];
+(function(){const p=PAGE;$('#h1').textContent=p.t;$('#sub').textContent=p.s;document.title=p.t+' · Ứng lương linh hoạt';
+$('#nav').innerHTML=NAV.map(n=>`<a href="${n[0]}#${n[1]}" ${n[1]==p.h?'aria-current="page"':''}>${ico(n[3])}${n[2]}</a>`).join('');
+$('#who').innerHTML='<b>Lê Văn C</b>Quản lý chính · Công ty TNHH Giày da DN05';})();
+
+
+const P=[['Hạn mức tối đa','70% lương đã làm','Phần 30% còn lại giữ để trừ bảo hiểm, thuế và khoản khấu trừ cuối tháng.'],['Điều kiện thâm niên','Từ 6 tháng','Nhân viên thử việc hoặc mới vào làm chưa được ứng.'],['Phí dịch vụ','3.000 đ mỗi lượt, 0% lãi','Phí cố định, không tính theo số ngày ứng.'],['Khóa cổng ứng lương','5 ngày trước ngày trả lương','Kế toán có thời gian chốt số liệu và lập bảng lương.'],['Số lượt ứng','Tối đa 3 lượt mỗi tháng','Hạn chế giao dịch nhỏ lẻ, giảm khối lượng đối soát.'],['Số tiền mỗi lượt','Từ 100.000 đ, bước 100.000 đ','Nhân viên chọn bằng thanh trượt trên ứng dụng.']];
+const R=['Công nhân','HR','Kế toán','Vận hành App'],M=[['Tạo công ty, cấu hình phí và hạn mức','Không','Không','Không','Đầy đủ'],['Cấp tài khoản Master cho công ty','Không','Không','Không','Có'],['Tải danh sách nhân viên và dữ liệu công','Không','Có','Chỉ xem','Hỗ trợ xem'],['Khóa khẩn cấp nhân viên','Không','Có','Không','Có'],['Tự kích hoạt tài khoản và eKYC','Có','Không','Không','Không'],['Tạo lệnh ứng lương','Có','Không','Không','Không'],['Duyệt giao dịch bất thường','Không','Không','Không','Có'],['Xuất file khấu trừ lương','Không','Chỉ xem','Có','Có'],['Xác nhận hoàn trả và gạch nợ','Không','Không','Tải ủy nhiệm chi','Gạch nợ']];
+const c=t=>`<span class="pill ${t=='Không'?'mut':/xem/i.test(t)?'warn':'ok'}">${t}</span>`;
+$('#v').innerHTML=`<div class="card"><h2>Quy tắc đang áp dụng</h2><p style="margin:-4px 0 8px;color:var(--mut);font-size:14px">Chỉ Vận hành App chỉnh được các thông số này. Muốn đổi, hãy liên hệ chăm sóc khách hàng của nền tảng.</p><div class="dl">${P.map(p=>`<div><b>${p[0]}</b></div><div>${p[1]}</div><div class="k">${p[2]}</div>`).join('')}</div></div>
+<div class="card"><h2>Ba lớp bảo vệ khoản ứng</h2><div class="cols"><div><b>Duyệt tự động theo quy tắc</b><p style="margin:4px 0 0;color:var(--mut);font-size:14px">Nhân viên đủ điều kiện nhận tiền ngay, không cần HR duyệt từng lệnh. HR có nút khóa khẩn cấp khi có đơn nghỉ việc hoặc kỷ luật.</p></div><div><b>Cảnh báo bất thường</b><p style="margin:4px 0 0;color:var(--mut);font-size:14px">Giao dịch lúc nửa đêm hoặc nhiều tài khoản dùng chung thiết bị được chuyển cho Vận hành xác minh.</p></div><div><b>Nhật ký hậu kiểm</b><p style="margin:4px 0 0;color:var(--mut);font-size:14px">Mọi giao dịch hiện ở trang Khoản ứng theo thời gian thực. Kế toán trưởng nhận email tổng hợp định kỳ.</p></div></div></div>
+<div class="card"><h2>Quyền của từng vai trò</h2><div class="tw"><table><thead><tr><th>Chức năng</th>${R.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>${M.map(m=>`<tr><td>${m[0]}</td>${m.slice(1).map(x=>`<td>${c(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+
+</script>
+</body>
+</html>

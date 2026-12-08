@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cá nhân · Ứng lương linh hoạt</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#dfe8e7;--sc:#eaf3f1;--card:#fff;--ink:#0f1a2a;--tx2:#657384;--bd:#e3e9eb;--ac:#00845a;--acs:#dcf3e8;--ok-tx:#0b7a52;--red:#b3191a;--reds:#f9e3e3;--wait-bg:#fdecc0;--wait-tx:#a35f00;--sh:0 6px 18px -8px rgba(15,60,50,.22)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1616;--sc:#122020;--card:#182828;--ink:#eaf2f1;--tx2:#9db0b0;--bd:#2a3d3d;--ac:#2fb98f;--acs:#1c4a3a;--ok-tx:#6fe3b6;--red:#ff8a84;--reds:#3a1f1f;--wait-bg:#4a3a12;--wait-tx:#f6cc6a;--sh:0 6px 18px -8px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:400 15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);display:flex;justify-content:center}
+.phone{width:100%;max-width:480px;min-height:100vh;background:var(--sc);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(112px + env(safe-area-inset-bottom,0px))}
+@media (min-width:600px){.phone{box-shadow:0 0 60px -20px rgba(15,60,50,.35)}}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mut{color:var(--tx2)}
+h1{margin:4px 2px 18px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:var(--card);border-radius:22px;padding:20px 18px;box-shadow:var(--sh);margin-bottom:14px}
+.prof{display:flex;gap:16px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:50%;flex:none;overflow:hidden;background:#e3e7ee}
+.prof h2{margin:0 0 6px;font-size:24px;font-weight:700;line-height:1.2}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:5px 12px;font-size:14px;background:var(--acs);color:var(--ok-tx);font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
+.pill.r{border-radius:99px;font-size:13px;padding:5px 12px 5px 8px;font-weight:600}
+.pill.r .ico{width:18px;height:18px;stroke-width:2.4}
+.pill.w{background:var(--wait-bg);color:var(--wait-tx)}
+.cty{margin:8px 0 0;font-size:14.5px;line-height:1.4}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.ph h3{margin:0;font-size:19px;font-weight:700}
+.bank{display:flex;align-items:center;gap:14px}
+.logo{width:56px;height:56px;border:1px solid var(--bd);border-radius:12px;display:grid;place-items:center;flex:none;background:#fff}
+.bank b{display:block;font-size:17px;font-weight:600}
+.bank .no{font-size:18px;letter-spacing:.02em;margin-top:2px}
+.row{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0;padding-top:4px}
+.row .k{color:var(--tx2);flex:none}
+.row .v{flex:1;text-align:right;font-weight:500;font-size:16px}
+.row .ib{flex:none;border:0;background:none;color:var(--tx2);padding:2px;display:grid;place-items:center;border-radius:50%}
+.tg{flex:none;border:0;background:var(--acs);color:var(--ok-tx);font-weight:600;font-size:13px;padding:4px 12px;border-radius:99px;margin-right:10px;vertical-align:middle;min-width:48px}
+.bank .no{display:flex;align-items:center;flex-wrap:wrap}
+.row{padding:12px 0}.row .v{overflow-wrap:anywhere}
+.out{width:100%;height:56px;margin-top:14px;border:1.5px solid var(--red);border-radius:99px;background:var(--reds);color:var(--red);font-weight:700;font-size:17px;transition:filter .15s}
+.out:hover{filter:brightness(.97)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;z-index:5}
+nav>div{pointer-events:auto;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);padding:10px 6px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);border-radius:24px 24px 0 0;box-shadow:0 -8px 24px -12px rgba(15,60,50,.25)}
+nav a{position:relative;color:var(--tx2);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;padding:8px 2px 6px;border-radius:12px}
+nav a.on{color:var(--ac);font-weight:600}nav a.on .ico{fill:currentColor;fill-opacity:.2}
+nav a.on::before{content:"";position:absolute;top:-11px;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--ac)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#0f1a2a;color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:10;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:380px){.avatar{width:68px;height:68px}.prof h2{font-size:21px}.row .v{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone"><div id="app"></div></div>
+<nav id="nav" aria-label="Điều hướng"><div id="navin"></div></nav>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+/* Dữ liệu demo dự phòng (file gốc dùng ../shared/data.js). Dùng chung khoá ul-sdt với các trang mới. */
+const EMP = (window.UL_GET_WORKERS && window.UL_GET_WORKERS()) || {
+  '0900000003':{ma:'CN0003',ten:'Nguyễn Văn A',nam:true,sdt:'0900000003',sinh:'15/08/1995',cccd:'079095004567',cty:'Công ty TNHH Giày da DN05 - Xưởng May 1',bp:'Xưởng May 1 · Tổ 3',cv:'Công nhân may',vao:'06/10/2025',hd:'Hợp đồng xác định thời hạn',bank:'Vietcombank',stk:'0071000124829'},
+  '0900000144':{ma:'CN0144',ten:'Trần Thị B',nam:false,sdt:'0900000144',sinh:'03/02/1998',cccd:'079198008821',cty:'Công ty TNHH Giày da DN05 - Xưởng May 2',bp:'Xưởng May 2 · Tổ 1',cv:'Công nhân may',vao:'06/10/2026',hd:'Thử việc',bank:'Vietcombank',stk:'0071000561207'}
+};
+/* Thâm niên tính từ ngày vào làm đến ngày dữ liệu 06/12/2026 */
+const REF = new Date(2026, 11, 6);
+const months = s => { const [d,m,y] = s.split('/').map(Number); let n = (REF.getFullYear()-y)*12 + REF.getMonth() - (m-1); if (REF.getDate() < d) n--; return Math.max(n,0); };
+const MIN_TN = 6, RATE = 70, FEE = 3000;
+let sdt = '0900000003';
+try { sdt = localStorage.getItem('ul-sdt') || sdt; } catch(e){}
+const E = EMP[sdt] || EMP['0900000003'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P = {
+  home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+  doc:'<path d="M7 3h10v18l-2-1.5-3 1.5-3-1.5L7 21z"/><path d="M10 8h4M10 12h4"/>',
+  hist:'<path d="M7 3h10a1 1 0 0 1 1 1v16l-3-1.5L12 20l-3-1.5L6 20V4a1 1 0 0 1 1-1z"/><path d="M9.5 8h5M9.5 12h5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6z"/>',
+  ok:'<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".15"/><path d="M8 12.5l3 3 5-6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  pct:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-7 7"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/>',
+  wal:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M6 6l9-3v3M16 12.5h2"/>'
+};
+const ic = (n,s) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"${s?` style="width:${s}px;height:${s}px"`:''}>${P[n]}</svg>`;
+$('navin').innerHTML = [['cong-nhan-tong-quan-moi.html#tong-quan','Trang chủ','home',0],['cong-nhan-ung-luong.html#chon-tien','Ứng lương','doc',0],['cong-nhan-lich-su-moi.html#lich-su','Lịch sử','hist',0],['#ca-nhan','Cá nhân','user',1]]
+  .map(n=>`<a href="${n[0]}" class="${n[3]?'on':''}">${ic(n[2])}<span>${n[1]}</span></a>`).join('');
+
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3400)}
+window.toast = toast;
+
+const avatar = n => `<svg viewBox="0 0 84 84" width="100%" height="100%" aria-hidden="true"><rect width="84" height="84" fill="#e3e7ee"/><path d="M10 84c2-18 14-24 32-24s30 6 32 24z" fill="#7a97bd"/><circle cx="42" cy="38" r="17" fill="#f6c9ab"/>${n
+  ? '<path d="M25 36c-2-16 8-22 18-22s20 6 16 22c-2-7-6-10-17-10s-14 3-17 10z" fill="#6b3f26"/>'
+  : '<path d="M24 40c-4-20 6-27 18-27s22 7 18 27c0-10-6-16-18-16s-18 6-18 16z" fill="#3a2418"/>'}</svg>`;
+const logo = `<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M6 8h28L22 34a2.5 2.5 0 0 1-4 0z" fill="#0b8a4a"/><path d="M12 8h16l-8 17z" fill="#fff" fill-opacity=".9"/><path d="M15 8h10l-5 11z" fill="#0b5f3a"/></svg>`;
+
+E.tn = months(E.vao);
+const du = E.tn >= MIN_TN;
+const cccdMask = s => s.slice(0,3) + '•'.repeat(s.length-6) + s.slice(-3);
+const stkMask = s => '•••• •••• ' + s.slice(-4);
+const stkFull = s => s.replace(/(\d{4})(?=\d)/g, '$1 ');
+const kv = (k,v,extra) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span>${extra||''}</div>`;
+$('app').innerHTML = `
+  <h1>Tài khoản</h1>
+  <section class="panel prof" aria-label="Thông tin cá nhân">
+    <div class="avatar">${avatar(E.nam)}</div>
+    <div><h2>${esc(E.ten)}</h2><span class="pill">Mã NV: ${esc(E.ma)} <i></i> Đang làm việc</span><p class="cty mut">${esc(E.cty)}</p></div>
+  </section>
+  <section class="panel" aria-label="Thông tin cá nhân">
+    <div class="ph"><h3>Thông tin cá nhân</h3></div>
+    ${kv('Họ và tên', esc(E.ten))}
+    ${kv('Ngày sinh', esc(E.sinh))}
+    ${kv('Giới tính', E.nam ? 'Nam' : 'Nữ')}
+    ${kv('Số điện thoại', esc(E.sdt))}
+    ${kv('CCCD', `<button class="tg" data-t="cccd" type="button" aria-label="Hiện số CCCD">Hiện</button><span id="cccd">${cccdMask(E.cccd)}</span>`)}
+  </section>
+  <section class="panel" aria-label="Thông tin công việc">
+    <div class="ph"><h3>Thông tin công việc</h3></div>
+    ${kv('Mã nhân viên', esc(E.ma))}
+    ${kv('Bộ phận', esc(E.bp))}
+    ${kv('Chức danh', esc(E.cv))}
+    ${kv('Ngày vào làm', esc(E.vao))}
+    ${kv('Loại hợp đồng', esc(E.hd))}
+  </section>
+  <section class="panel" aria-label="Tài khoản nhận lương">
+    <div class="ph"><h3>Tài khoản nhận lương</h3><span class="pill r">${ic('ok')}Đã xác thực</span></div>
+    <div class="bank"><div class="logo">${logo}</div><div><b>Ngân hàng ${esc(E.bank)}</b><div class="no"><button class="tg" data-t="stk" type="button" aria-label="Hiện số tài khoản">Hiện</button><span id="stk">${stkMask(E.stk)}</span></div></div></div>
+  </section>
+  <section class="panel" aria-label="Hợp đồng và hạn mức">
+    <div class="ph"><h3>Thông tin hợp đồng &amp; Hạn mức</h3></div>
+    <div class="row"><span class="k">Thâm niên:</span><span class="v">${E.tn} tháng (${du ? 'Đủ điều kiện' : 'Chưa đủ điều kiện'})</span><button class="ib" aria-label="Giải thích thâm niên" onclick="toast('Cần tối thiểu ${MIN_TN} tháng thâm niên để được ứng lương.')">${ic('info')}</button></div>
+    <div class="row"><span class="k">Tỷ lệ ứng tối đa:</span><span class="v">${RATE}% lương tích lũy</span><button class="ib" aria-label="Giải thích tỷ lệ ứng" onclick="toast('Bạn được ứng tối đa ${RATE}% lương đã tích lũy trong kỳ.')">${ic('pct')}</button></div>
+    <div class="row"><span class="k">Phí giao dịch:</span><span class="v">${FEE.toLocaleString('vi-VN')} đ/lần</span><button class="ib" aria-label="Giải thích phí" onclick="toast('Phí chuyển tiền cố định cho mỗi lần ứng lương.')">${ic('wal')}</button></div>
+  </section>
+  <button class="out" id="out">Đăng xuất / Đổi tài khoản mẫu</button>`;
+
+const REVEAL = {
+  cccd:{mask:() => cccdMask(E.cccd), full:() => E.cccd, name:'số CCCD'},
+  stk:{mask:() => stkMask(E.stk), full:() => stkFull(E.stk), name:'số tài khoản'}
+};
+document.querySelectorAll('.tg').forEach(b => {
+  b.onclick = () => {
+    const r = REVEAL[b.dataset.t], showing = b.textContent === 'Ẩn';
+    $(b.dataset.t).textContent = showing ? r.mask() : r.full();
+    b.textContent = showing ? 'Hiện' : 'Ẩn';
+    b.setAttribute('aria-label', (showing ? 'Hiện ' : 'Ẩn ') + r.name);
+  };
+});
+$('out').onclick = () => {
+  try { localStorage.removeItem('ul-sdt'); sessionStorage.removeItem('ul-amt'); sessionStorage.removeItem('ul-tx'); } catch(e){}
+  location.href = 'dang-nhap-moi.html';
+};
+if (!location.hash) location.hash = '#ca-nhan';
+</script>
+</body>
+</html>

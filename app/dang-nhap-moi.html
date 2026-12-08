@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đăng nhập · Ứng lương linh hoạt</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#e3eae9;--card:#fff;--ink:#0f1a2a;--tx2:#5d6b7c;--bd:#d9e0e4;
+  --ac:#0b6b57;--ac-d:#08574a;--acs:#e8f4f0;--on:#fff;
+  --ok-bg:#16b364;--warn-bg:#fcd869;--warn-tx:#8a4b00;--err:#c9302c;
+  --shadow:0 20px 50px -18px rgba(15,60,50,.25),0 2px 6px rgba(15,60,50,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1b1b;--card:#162424;--ink:#eaf2f1;--tx2:#9db0b0;--bd:#2a3d3d;
+    --ac:#2fb894;--ac-d:#25a483;--acs:#1b3330;--on:#06201a;--warn-tx:#3d2a00;--err:#ff7a74;
+    --shadow:0 20px 50px -18px rgba(0,0,0,.6);color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:400 15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+  background-image:radial-gradient(60% 50% at 20% 0%,rgba(11,107,87,.10),transparent),radial-gradient(50% 40% at 100% 100%,rgba(11,107,87,.08),transparent)}
+h1{margin:0;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.mut{color:var(--tx2);font-size:14px}
+.login-wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 16px 40px}
+.panel{width:100%;max-width:520px}
+.card{background:var(--card);border-radius:24px;padding:36px 32px 32px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:30px;padding-bottom:26px;border-bottom:1px solid var(--bd)}
+.brand h1{font-size:28px}
+.brand-icon{width:64px;height:64px;flex:none;color:var(--ac);display:grid;place-items:center}
+.brand-icon svg{width:100%;height:100%}
+.brand p{margin:4px 0 0;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);padding:4px;border-radius:14px;border:1px solid var(--bd);margin-bottom:22px}
+.tab{border:0;background:transparent;color:var(--tx2);padding:10px 6px;border-radius:10px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s;text-align:center}
+.tab:hover{color:var(--ac)}
+.tab.on{background:var(--card);color:var(--ac);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+label{display:block;font-weight:500;font-size:16px;color:var(--ink)}
+input{width:100%;height:52px;border:1px solid var(--bd);border-radius:12px;padding:0 16px;font:400 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--card);transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#8b97a4}
+input:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px var(--acs)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:72px}
+.pw-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ac);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;padding:8px 10px;border-radius:8px}
+.pw-toggle:hover{background:var(--acs)}
+.err{color:var(--err);font-size:13px;min-height:0;margin-top:6px}
+.err:empty{display:none}
+#lu{margin-bottom:8px}#lw{margin:18px 0 8px}
+.btn{width:100%;height:54px;margin-top:22px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:600 17px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,transform .1s,box-shadow .15s;box-shadow:0 8px 18px -8px rgba(11,107,87,.6)}
+.btn:hover{background:var(--ac-d)}
+.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.demo-head{display:flex;align-items:center;gap:14px;margin:26px 0 16px;color:var(--tx2);font-size:13.5px;text-align:center}
+.demo-head::before,.demo-head::after{content:"";flex:1;height:1px;background:var(--bd)}
+#demo{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chip{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.chip:hover{border-color:var(--ac);background:var(--acs);transform:translateY(-1px)}
+.avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:13px;background:#cfe9df;color:var(--ac-d)}
+.chip[data-r="ql"] .avatar{background:#d8e2f3;color:#254a8a}
+.chip[data-r="vh"] .avatar{background:#d6e8f7;color:#1c5a85}
+.chip-body{min-width:0;flex:1}
+.chip-top{display:flex;flex-direction:column;gap:2px;font-weight:500;font-size:14px;line-height:1.3}
+.chip-top span:first-child{overflow-wrap:anywhere}
+.tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--acs);color:var(--ac)}
+.chip .mut{font-size:12.5px;margin-top:3px;line-height:1.35}
+#footNote{margin:18px 4px 0;text-align:center;font-size:13px}
+@media (max-width:560px){
+  .login-wrap{padding:16px 12px 28px;align-items:flex-start}
+  .card{padding:26px 20px 22px;border-radius:20px}
+  .brand h1{font-size:23px}.brand-icon{width:52px;height:52px}.brand{margin-bottom:24px;padding-bottom:20px}
+  .tab{font-size:12.5px;padding:9px 2px}
+  #demo{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="login-wrap"><div class="panel">
+  <div class="card">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M52 20A24 24 0 0 0 10 22"/><path d="M52 11v9h-9"/>
+          <path d="M12 44a24 24 0 0 0 42-2"/><path d="M12 53v-9h9"/>
+          <rect x="20" y="25" width="24" height="18" rx="4"/><path d="M24 25l8-8 8 8"/><circle cx="39" cy="34" r="2.5"/>
+        </svg>
+      </div>
+      <h1>Ứng lương linh hoạt</h1>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Chọn vai trò đăng nhập">
+      <button type="button" class="tab on" role="tab" aria-selected="true" data-role="cn">Công nhân</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-role="ql">Quản lý công ty</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-role="vh">Vận hành</button>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <label for="u" id="lu">Số điện thoại</label>
+      <input id="u" autocomplete="off" placeholder="0900000003">
+      <div class="err" id="eu"></div>
+
+      <label for="w" id="lw">Mã PIN (4 đến 6 số)</label>
+      <div class="pw-wrap">
+        <input id="w" type="password" autocomplete="off" placeholder="••••">
+        <button type="button" class="pw-toggle" id="togPw" aria-label="Hiện mật khẩu">Hiện</button>
+      </div>
+      <div class="err" id="ew"></div>
+
+      <button type="submit" class="btn" id="go">Đăng nhập</button>
+    </form>
+
+    <div class="demo-head"><span id="demoTitle">Tài khoản demo (bấm để điền; PIN nhập 4–6 số bất kỳ):</span></div>
+    <div id="demo"></div>
+  </div>
+  <p class="mut" id="footNote"></p>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+/* Dữ liệu demo dự phòng: file gốc dùng ../shared/data.js (không có trong gói gửi).
+   Nếu trang chạy cạnh data.js thật, biến DB đó sẽ được ưu tiên. */
+window.DB = window.DB || {
+  meta:{ngay_du_lieu:'2026-12-06',
+    demo_notes:{CN0003:'Sẵn sàng ứng',CN0144:'Chưa đủ thâm niên'},
+    demo_ql:{'QL-DN05-01':'Quản lý công ty DN05'}},
+  nhan_vien:[
+    {ma_nv:'CN0003',ho_ten:'Nguyễn Văn A',so_dien_thoai:'0900000003',trang_thai:'dang_lam'},
+    {ma_nv:'CN0144',ho_ten:'Trần Thị B',so_dien_thoai:'0900000144',trang_thai:'dang_lam'}],
+  tai_khoan_quan_tri:[
+    {ma_tai_khoan:'QL-DN05-01',ho_ten:'Lê Văn C',vai_tro:'quan_ly_cong_ty',email:''},
+    {ma_tai_khoan:'VH-01',ho_ten:'Phạm Minh D',vai_tro:'van_hanh_nen_tang',email:'vanhanh@example.com'}]
+};
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dmy = s => s.slice(8,10) + '/' + s.slice(5,7) + '/' + s.slice(0,4);
+const initials = n => String(n).trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase();
+
+const findCN = p => DB.nhan_vien.find(x => x.so_dien_thoai === p && x.trang_thai === 'dang_lam');
+const findQL = a => DB.tai_khoan_quan_tri.find(t => t.ma_tai_khoan === a && t.vai_tro === 'quan_ly_cong_ty');
+const findVH = a => DB.tai_khoan_quan_tri.find(t => t.ma_tai_khoan === a && t.vai_tro === 'van_hanh_nen_tang');
+
+const ROLES = {
+  cn:{labelUser:'Số điện thoại',placeholder:'0900000003',inputmode:'numeric',maxlength:10,labelPass:'Mã PIN (4 đến 6 số)',passInputmode:'numeric',passMaxlength:6,
+    demoTitle:'Tài khoản demo Công nhân (bấm để điền; PIN nhập 4–6 số bất kỳ):'},
+  ql:{labelUser:'Tài khoản quản lý',placeholder:'QL-DN05-01',inputmode:'text',maxlength:32,labelPass:'Mật khẩu (từ 4 ký tự)',passInputmode:'text',passMaxlength:64,
+    demoTitle:'Tài khoản demo Quản lý công ty (bấm để điền; mật khẩu từ 4 ký tự bất kỳ):'},
+  vh:{labelUser:'Tài khoản vận hành',placeholder:'VH-01',inputmode:'text',maxlength:32,labelPass:'Mật khẩu (từ 4 ký tự)',passInputmode:'text',passMaxlength:64,
+    demoTitle:'Tài khoản demo Vận hành nền tảng (bấm để điền; mật khẩu từ 4 ký tự bất kỳ):'}
+};
+let currentRole = 'cn';
+
+function renderRole(role, keepInput) {
+  currentRole = role;
+  const cfg = ROLES[role];
+  document.querySelectorAll('.tab').forEach(b => {
+    const active = b.dataset.role === role;
+    b.classList.toggle('on', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  $('lu').textContent = cfg.labelUser;
+  $('u').placeholder = cfg.placeholder;
+  $('u').setAttribute('inputmode', cfg.inputmode);
+  $('u').maxLength = cfg.maxlength;
+  if (!keepInput) $('u').value = '';
+  $('lw').textContent = cfg.labelPass;
+  $('w').setAttribute('inputmode', cfg.passInputmode);
+  $('w').maxLength = cfg.passMaxlength;
+  $('eu').textContent = ''; $('ew').textContent = '';
+  $('demoTitle').textContent = cfg.demoTitle;
+  renderDemo(role);
+}
+
+function chip(r, name, title, tag, note, fill) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.dataset.r = r;
+  b.innerHTML = `<span class="avatar" aria-hidden="true">${esc(initials(name))}</span><span class="chip-body"><span class="chip-top"><span>${esc(title)}</span><span class="tag">${esc(tag)}</span></span>${note ? `<div class="mut">${esc(note)}</div>` : ''}</span>`;
+  b.onclick = () => { $('u').value = fill; $('eu').textContent = ''; $('w').focus(); };
+  $('demo').appendChild(b);
+}
+
+function renderDemo(role) {
+  $('demo').innerHTML = '';
+  if (role === 'cn') {
+    Object.keys(DB.meta.demo_notes || {}).forEach(ma => {
+      const e = DB.nhan_vien.find(x => x.ma_nv === ma);
+      if (!e) return;
+      chip('cn', e.ho_ten, e.ma_nv + ' · ' + e.ho_ten, e.so_dien_thoai, DB.meta.demo_notes[ma] || '', e.so_dien_thoai);
+    });
+  } else if (role === 'ql') {
+    Object.keys(DB.meta.demo_ql || {}).forEach(ma => {
+      const t = findQL(ma);
+      chip('ql', t ? t.ho_ten : ma, ma + (t ? ' · ' + t.ho_ten : ''), 'Quản lý', DB.meta.demo_ql[ma] || '', ma);
+    });
+  } else {
+    DB.tai_khoan_quan_tri.filter(a => a.vai_tro === 'van_hanh_nen_tang').forEach(a => {
+      chip('vh', a.ho_ten, a.ma_tai_khoan + ' · ' + a.ho_ten, 'Vận hành', a.email || '', a.ma_tai_khoan);
+    });
+  }
+}
+
+function detectRoleFromInput(raw) {
+  const t = raw.trim();
+  if (/^0\d{9}$/.test(t) && findCN(t)) return 'cn';
+  const up = t.toUpperCase();
+  if (findQL(up)) return 'ql';
+  if (findVH(up)) return 'vh';
+  return null;
+}
+
+document.querySelectorAll('.tab').forEach(b => { b.onclick = () => renderRole(b.dataset.role, false); });
+
+$('togPw').onclick = () => {
+  const show = $('w').type === 'password';
+  $('w').type = show ? 'text' : 'password';
+  $('togPw').textContent = show ? 'Ẩn' : 'Hiện';
+  $('togPw').setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+};
+
+$('loginForm').onsubmit = ev => {
+  ev.preventDefault();
+  const rawU = $('u').value.trim(), w = $('w').value.trim();
+  const role = detectRoleFromInput(rawU) || currentRole;
+  let errU = '', errW = '';
+  if (role === 'cn') {
+    if (!/^0\d{9}$/.test(rawU)) errU = 'Nhập số điện thoại 10 số, bắt đầu bằng 0.';
+    else if (!findCN(rawU)) errU = 'Số điện thoại này chưa có trong dữ liệu demo.';
+    if (!/^\d{4,6}$/.test(w)) errW = 'Mã PIN gồm 4 đến 6 chữ số.';
+  } else if (role === 'ql') {
+    const up = rawU.toUpperCase();
+    if (!up) errU = 'Nhập mã tài khoản quản lý.';
+    else if (!findQL(up)) errU = 'Tài khoản không tồn tại hoặc không phải tài khoản quản lý công ty.';
+    if (w.length < 4) errW = 'Mật khẩu từ 4 ký tự trở lên.';
+  } else {
+    const up = rawU.toUpperCase();
+    if (!up) errU = 'Nhập mã tài khoản vận hành.';
+    else if (!findVH(up)) errU = 'Tài khoản không tồn tại hoặc không phải tài khoản vận hành.';
+    if (w.length < 4) errW = 'Mật khẩu từ 4 ký tự trở lên.';
+  }
+  $('eu').textContent = errU; $('ew').textContent = errW;
+  if (errU || errW) return;
+
+  if (role === 'cn') {
+    try { localStorage.setItem('ul-sdt', rawU); } catch (e) {}
+    location.href = 'cong-nhan-tong-quan-moi.html#tong-quan';
+  } else if (role === 'ql') {
+    try { localStorage.setItem('ul-ql', rawU.toUpperCase()); } catch (e) {}
+    location.href = 'quan-ly-tong-quan-moi.html#ql-tong-quan';
+  } else {
+    const up = rawU.toUpperCase();
+    try {
+      localStorage.setItem('ul-vh', up);
+      const nk = JSON.parse(localStorage.getItem('ul-nk') || '[]');
+      nk.push({thoi_diem: DB.meta.ngay_du_lieu + 'T' + new Date().toTimeString().slice(0, 8), ma_tai_khoan: up,
+        vai_tro:'van_hanh_nen_tang', hanh_dong:'dang_nhap', doi_tuong:'he_thong', chi_tiet:'Đăng nhập giao diện vận hành', ket_qua:'thanh_cong'});
+      localStorage.setItem('ul-nk', JSON.stringify(nk));
+    } catch (e) {}
+    location.href = 'van-hanh-tong-quan-moi.html#vh-tong-quan';
+  }
+};
+
+$('footNote').textContent = 'Dữ liệu ngày ' + dmy(DB.meta.ngay_du_lieu) + ' (giả lập, không có tiền thật).';
+renderRole('cn', false);
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lịch sử · Ứng lương linh hoạt</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#dfe8e7;--sc:#eaf3f1;--card:#fff;--ink:#0f1a2a;--tx2:#657384;--bd:#dde5e7;--chip:#e6ecee;--ac:#00845a;--acd:#006e4a;--acs:#e3f4ee;
+--w1:#d6f2e5;--w2:#a8e4c9;--dg:#2fa66a;--dot-ot:#1e7be0;--off:#e6e9ee;--sh:0 6px 18px -8px rgba(15,60,50,.22);
+--ok-bg:#d9f5e7;--ok-tx:#0b7a52;--wait-bg:#fdecc0;--wait-tx:#a35f00;--no-bg:#fbdcda;--no-tx:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1616;--sc:#122020;--card:#182828;--ink:#eaf2f1;--tx2:#9db0b0;--bd:#2a3d3d;--chip:#223636;--ac:#2fb98f;--acd:#25a37d;--acs:#1b3330;
+--w1:#1f4a3d;--w2:#2b6e58;--off:#223030;--sh:0 6px 18px -8px rgba(0,0,0,.6);--ok-bg:#1c4a3a;--ok-tx:#6fe3b6;--wait-bg:#4a3a12;--wait-tx:#f6cc6a;--no-bg:#4a2220;--no-tx:#ff9b95}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font:400 15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);display:flex;justify-content:center}
+.phone{width:100%;max-width:480px;min-height:100vh;background:var(--sc);padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(112px + env(safe-area-inset-bottom,0px))}
+@media (min-width:600px){.phone{box-shadow:0 0 60px -20px rgba(15,60,50,.35)}}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mut{color:var(--tx2);font-size:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 18px}
+.top h1{margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.ib{border:0;background:none;color:var(--ink);padding:6px;border-radius:50%;display:grid;place-items:center}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:var(--card);border-radius:22px;padding:18px 16px;box-shadow:var(--sh);margin-bottom:18px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 12px}
+.ph h2{margin:0;font-size:19px;font-weight:700}
+.mpick{position:relative;display:flex;align-items:center;gap:4px;color:var(--tx2);border-radius:10px;padding:4px 6px}
+.mpick:focus-within{outline:3px solid var(--ac)}
+.mpick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;color:var(--tx2);font-size:14px;padding:4px 0 6px}
+.d{aspect-ratio:1/.92;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:17px;background:var(--w1)}
+.d i{width:8px;height:8px;border-radius:50%;background:var(--dg);display:block}
+.d.ot{background:var(--w2);box-shadow:inset 0 0 0 2px var(--dg)}.d.ot i{background:var(--dot-ot)}
+.d.off{background:var(--off);color:var(--tx2);font-weight:500}.d.off i{display:none}
+.d.e{background:none}
+.leg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin:14px 4px 0;font-size:14px}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:11px;height:11px;border-radius:50%;display:block}
+h2.sec{margin:0 2px 4px;font-size:22px;font-weight:700}
+.per{margin:14px 2px 10px;font-size:18px;font-weight:600;color:var(--tx2)}
+.tx{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.tx b{display:block;font-size:17px;font-weight:700}
+.tx .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tx .amt{font-size:18px;font-weight:700;white-space:nowrap}
+.pill{border-radius:99px;padding:3px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok-tx)}.pill.wait{background:var(--wait-bg);color:var(--wait-tx)}.pill.no{background:var(--no-bg);color:var(--no-tx)}
+.empty{text-align:center;padding:26px 0}
+.btn{width:100%;height:52px;margin-top:6px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--ac);font-weight:600;font-size:16px}
+.btn:hover:not(:disabled){background:var(--acs)}.btn:disabled{opacity:.5;cursor:not-allowed}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;pointer-events:none;z-index:5}
+nav>div{pointer-events:auto;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);padding:10px 6px calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;border-top:1px solid var(--bd);box-shadow:0 -8px 24px -12px rgba(15,60,50,.25)}
+nav a{color:var(--tx2);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;padding:6px 2px;border-radius:12px}
+nav a.on{color:var(--ac);font-weight:600}nav a.on .ico{fill:currentColor;fill-opacity:.2}
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:#0f1a2a;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:10;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:380px){.cal{gap:4px}.d{font-size:15px}.top h1{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone"><div id="app"></div></div>
+<nav id="nav" aria-label="Điều hướng"><div id="navin"></div></nav>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+/* Dữ liệu demo dự phòng; dùng chung khoá lưu trữ với các trang mới (ul-sdt, ul-ung-<mã NV>). */
+const EMP = (window.UL_GET_WORKERS && window.UL_GET_WORKERS()) || {
+  '0900000003':{ma:'CN0003',ten:'Nguyễn Văn A',ls:[{loai:'ung',mo_ta:'Ứng lương nhanh',so_tien:800000,ngay:'05/12/2026',gio:'14:30',tt:'ok'}]},
+  '0900000144':{ma:'CN0144',ten:'Trần Thị B',ls:[]}
+};
+let sdt = '0900000003';
+try { sdt = localStorage.getItem('ul-sdt') || sdt; } catch(e){}
+const E = EMP[sdt] || EMP['0900000003'];
+try { const s = JSON.parse(localStorage.getItem('ul-ung-' + E.ma) || 'null'); if (s && s.ls) E.ls = s.ls; } catch(e){}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vnd = n => n.toLocaleString('vi-VN') + ' đ';
+const P = {
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+  chev:'<path d="M6 9l6 6 6-6"/>',
+  home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+  doc:'<path d="M7 3h10v18l-2-1.5-3 1.5-3-1.5L7 21z"/><path d="M10 8h4M10 12h4"/>',
+  hist:'<path d="M7 3h10a1 1 0 0 1 1 1v16l-3-1.5L12 20l-3-1.5L6 20V4a1 1 0 0 1 1-1z"/><path d="M9.5 8h5M9.5 12h5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6z"/>'
+};
+const ic = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+$('navin').innerHTML = [['cong-nhan-tong-quan-moi.html#tong-quan','Trang chủ','home',0],['cong-nhan-ung-luong.html#chon-tien','Ứng lương','doc',0],['#lich-su','Lịch sử','hist',1],['cong-nhan-ca-nhan-moi.html#ca-nhan','Cá nhân','user',0]]
+  .map(n=>`<a href="${n[0]}" class="${n[3]?'on':''}">${ic(n[2])}<span>${n[1]}</span></a>`).join('');
+
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+
+const MONTHS = ['2026-12','2026-11','2026-10','2026-09','2026-08','2026-07'];
+let cur = MONTHS[0];
+const mLabel = m => m.slice(5) + '/' + m.slice(0,4);
+const txKey = a => a.ngay.slice(6)+'-'+a.ngay.slice(3,5);
+const ST = {ok:['ok','Đã giải ngân'],wait:['wait','Chờ duyệt'],no:['no','Từ chối']};
+
+function calendar(m){
+  const y = +m.slice(0,4), mo = +m.slice(5) - 1;
+  const first = (new Date(y,mo,1).getDay() + 6) % 7, days = new Date(y,mo+1,0).getDate();
+  let html = ['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<div class="dow">${d}</div>`).join('') + '<div class="d e"></div>'.repeat(first);
+  let w = 0, ot = 0, off = 0;
+  for (let i = 1; i <= days; i++) {
+    const wd = new Date(y,mo,i).getDay();
+    if (wd === 0) { off++; html += `<div class="d off">${i}</div>`; }
+    else if (wd === 6) { ot++; html += `<div class="d ot">${i}<i></i></div>`; }
+    else { w++; html += `<div class="d">${i}<i></i></div>`; }
+  }
+  return {html, w, ot, off};
+}
+
+function render(){
+  const c = calendar(cur);
+  const list = E.ls.filter(a => txKey(a) === cur).sort((a,b)=>(b.ngay.slice(0,2)+(b.gio||'')).localeCompare(a.ngay.slice(0,2)+(a.gio||'')) || +b.ngay.slice(0,2) - +a.ngay.slice(0,2));
+  const rows = list.length ? list.map(a => {
+    const s = ST[a.tt || 'ok'], neg = a.loai === 'ung' ? '-' : '+';
+    return `<div class="tx"><div><b>${esc(a.mo_ta)}</b><span class="mut">${esc(a.ngay)}${a.gio ? ' - ' + esc(a.gio) : ''}</span></div><div class="r"><span class="amt">${neg}${vnd(Math.abs(a.so_tien))}</span><span class="pill ${s[0]}">${s[1]}</span></div></div>`;
+  }).join('') : '<div class="tx empty mut" style="display:block">Chưa có giao dịch trong kỳ này.</div>';
+  $('app').innerHTML = `
+  <div class="top"><h1>Lịch công &amp; Lịch sử</h1><button class="ib" aria-label="Chú thích" id="info">${ic('info')}</button></div>
+  <section class="panel" aria-label="Bảng công">
+    <div class="ph"><h2>Bảng công tháng ${mLabel(cur)}</h2>
+      <label class="mpick" aria-label="Chọn tháng">${ic('cal')}${ic('chev').replace('class="ico"','class="ico" style="width:18px;height:18px"')}<select id="mon">${MONTHS.map(m=>`<option value="${m}" ${m===cur?'selected':''}>Tháng ${mLabel(m)}</option>`).join('')}</select></label></div>
+    <div class="cal">${c.html}</div>
+    <div class="leg"><span><i style="background:var(--dg)"></i>Đi làm (${c.w})</span><span><i style="background:var(--dot-ot)"></i>Tăng ca (${c.ot})</span><span><i style="background:#a9afb8"></i>Nghỉ (${c.off})</span></div>
+  </section>
+  <h2 class="sec">Lịch sử giao dịch</h2>
+  <div class="per">Kỳ lương tháng ${mLabel(cur)}</div>
+  ${rows}
+  <button class="btn" id="exp" ${E.ls.length ? '' : 'disabled'}>Xuất file Excel</button>`;
+  $('mon').onchange = e => { cur = e.target.value; render(); };
+  $('info').onclick = () => toast('Xanh lá: đi làm · Xanh dương: tăng ca (T7) · Xám: nghỉ (CN)');
+  $('exp').onclick = () => {
+    if (typeof XLSX === 'undefined') { toast('Không tải được thư viện Excel.'); return; }
+    const ws = XLSX.utils.json_to_sheet(E.ls.map(a => ({'Ngày':a.ngay,'Giờ':a.gio||'','Nội dung':a.mo_ta,'Số tiền (đ)':a.loai==='ung'?-Math.abs(a.so_tien):Math.abs(a.so_tien),'Trạng thái':ST[a.tt||'ok'][1]})));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Lich su');
+    XLSX.writeFile(wb, 'lich-su-' + E.ma + '.xlsx');
+  };
+}
+if (!location.hash) location.hash = '#lich-su';
+render();
+</script>
+</body>
+</html>
